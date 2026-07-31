@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#ffd6e7" />
+<meta name="description" content="A little corner of the internet made just for you — Happy Girlfriend's Day." />
+<title>Happy Girlfriend's Day ❤️</title>
+
+<!-- Fonts (optional — the site falls back to lovely system fonts if offline) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>" />
+
+<!-- =====================================================================
+     💗💗💗   C U S T O M I Z E   E V E R Y T H I N G   H E R E   💗💗💗
+     =====================================================================
+     Everything below is plain data. Change the text between the quotes,
+     add or remove items from the lists, and the whole site updates.
+     You never need to touch style.css or script.js.
+     ===================================================================== -->
+<script>
+const CONFIG = {
+
+  /* ---------------------------------------------------------------
+     1. HER NAME  &  YOUR NAME
+     --------------------------------------------------------------- */
+  girlfriendName : "Pooja",          // 👈 her name
+  nickname       : "Ammu",           // 👈 what you actually call her (leave "" to skip)
+  yourName       : "Sam",            // 👈 your name
+
+  /* ---------------------------------------------------------------
+     2. LANDING SCREEN
+     --------------------------------------------------------------- */
+  heroTitle      : "Happy Girlfriend's Day",
+  heroSubtitle   : "I built a tiny world out of pixels, just so I could say it properly.",
+  // These phrases type themselves out one by one on the landing screen.
+  heroTypewriter : [
+    "you are my favourite notification 💌",
+    "you are my calm in every storm 🌙",
+    "you are the best part of my day ☀️",
+    "you are, quite simply, my person 💗"
+  ],
+  startButton    : "Start the Journey",
+
+  /* ---------------------------------------------------------------
+     3. PERSONAL MESSAGE  (shown just under the landing screen)
+     --------------------------------------------------------------- */
+  personalMessage: "Somewhere between the first hello and today, you quietly became home. This little page is my way of saying thank you for every ordinary day you make extraordinary.",
+
+  /* ---------------------------------------------------------------
+     4. STICKY NOTES
+     colour options: "pink" | "yellow" | "peach" | "purple" | "cream"
+     --------------------------------------------------------------- */
+  stickyNotes: [
+    { text: "You make every day brighter.",  doodle: "☀️", color: "yellow" },
+    { text: "My favourite place is with you.", doodle: "🏡", color: "pink"   },
+    { text: "Forever my favourite person.",  doodle: "💖", color: "purple" },
+    { text: "I love your smile.",            doodle: "😊", color: "peach"  },
+    { text: "I'm so proud of you.",          doodle: "🌟", color: "cream"  },
+    { text: "Thank you for choosing me.",    doodle: "🎀", color: "pink"   },
+    { text: "You + me = my favourite math.", doodle: "➕", color: "yellow" },
+    { text: "Your laugh is my ringtone.",    doodle: "🎶", color: "purple" }
+  ],
+
+  /* ---------------------------------------------------------------
+     5. LOVE LETTER
+     --------------------------------------------------------------- */
+  letter: {
+    // {name} is replaced with her nickname (or her name if there isn't one)
+    greeting : "Hey {name} !!",
+    paragraphs: [
+      "I must written this letter in my mind like a million times, T-T",
+      "but today is my most special girl day, my wifey day, i just want you to know how special you are to me and how much u mean to me no matter the struggles we go through,",
+      "I love you so much no matter obstacle we face, i love you forever and ever my yellow dress !! :))"
+    ],
+    signoff  : "Always yours,",
+    ps       : ""                            // leave "" for no P.S. line
+  },
+
+  /* ---------------------------------------------------------------
+     6. REASONS I LOVE YOU   (flip cards — click to reveal)
+     --------------------------------------------------------------- */
+  reasons: [
+    { emoji: "😊", title: "Your smile",    text: "It rearranges my whole mood in half a second." },
+    { emoji: "🤍", title: "Your kindness", text: "You're gentle with people even when the world isn't gentle with you." },
+    { emoji: "😂", title: "Your laugh",    text: "The loud, unfiltered one. That's the one. That's my favourite sound." },
+    { emoji: "🫂", title: "Your hugs",     text: "Certified safest place on earth. I've checked. I've compared." },
+    { emoji: "🌱", title: "Your patience", text: "For every time you waited for me to find the words." },
+    { emoji: "💪", title: "Your support",  text: "You believed in me loudly, especially when I was quiet about it." },
+    { emoji: "💗", title: "Your heart",    text: "Big, brave and warm. Honestly, the best thing I've ever been trusted with." },
+    { emoji: "✨", title: "Your everything", text: "Even the small habits you think nobody notices. I notice all of them." }
+  ],
+
+  /* ---------------------------------------------------------------
+     7. LITTLE POPUP MESSAGES  (the floating buttons)
+     --------------------------------------------------------------- */
+  messages: [
+    { label: "Open this ❤️",       emoji: "💗", text: "You are enough. Exactly as you are, on your loudest days and your quietest ones." },
+    { label: "Click Me 🌸",        emoji: "🌸", text: "I'll always choose you. In every mood, every season, every version of this story." },
+    { label: "A Surprise 🎁",      emoji: "🎁", text: "You make my world colourful. Before you, I genuinely think I was living in greyscale." },
+    { label: "Read This 💌",       emoji: "💌", text: "I'm so lucky to have you. Not lucky like a coincidence — lucky like winning something." },
+    { label: "One More Thing 🥹",  emoji: "🥹", text: "You are my safe place. Whatever happens out there, you're where I come back to." },
+    { label: "Psst… 🤫",           emoji: "🤫", text: "You've been on my mind all day. As usual. Nothing new to report." }
+  ],
+
+  /* ---------------------------------------------------------------
+     8. HEART COUNTER  &  HUG
+     --------------------------------------------------------------- */
+  hugMessage    : "Consider yourself hugged.",
+  hugSubMessage : "Tightly. For an unreasonable amount of time.",
+
+  /* ---------------------------------------------------------------
+     9. SECRET MESSAGE  (hidden button — see if she finds it 👀)
+     --------------------------------------------------------------- */
+  secretTitle   : "You found my hidden love note ❤️",
+  secretMessage : "Of course you found it. You always find the good things nobody else notices — that's one of the million reasons I love you.",
+
+  /* ---------------------------------------------------------------
+     10. FINAL SECTION
+     --------------------------------------------------------------- */
+  finaleTitle   : "Thank you for being the best part of my life.",
+  finaleSub     : "Happy Girlfriend's Day ❤️",
+  finaleNote    : "Here's to every day after this one.",
+
+  /* ---------------------------------------------------------------
+     11. MUSIC
+     Drop an mp3 next to this file and write its name here,
+     e.g.  musicFile: "our-song.mp3"
+     Leave it as "" and a soft built-in melody plays instead.
+     --------------------------------------------------------------- */
+  musicFile     : "",
+  musicTitle    : "our little soundtrack",
+
+  /* ---------------------------------------------------------------
+     12. CURSOR STYLE:  "heart" | "sparkle" | "flower"
+     --------------------------------------------------------------- */
+  cursorStyle   : "heart"
+};
+</script>
+</head>
+
+<body>
+
+<!-- ============================ LOADER ============================ -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__heart">💗</div>
+  <p class="loader__text">wrapping something special…</p>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<!-- ====================== CUSTOM CURSOR ========================== -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ==================== SCROLL PROGRESS HEART ==================== -->
+<div class="progress" id="progress" aria-hidden="true">
+  <div class="progress__heart">
+    <svg viewBox="0 0 32 30">
+      <clipPath id="heartClip">
+        <path d="M16 29S1 19.5 1 9.8A8.8 8.8 0 0 1 16 4.6 8.8 8.8 0 0 1 31 9.8C31 19.5 16 29 16 29z"/>
+      </clipPath>
+      <path class="progress__outline" d="M16 29S1 19.5 1 9.8A8.8 8.8 0 0 1 16 4.6 8.8 8.8 0 0 1 31 9.8C31 19.5 16 29 16 29z"/>
+      <g clip-path="url(#heartClip)">
+        <rect class="progress__fill" id="progressFill" x="0" y="30" width="32" height="30"/>
+      </g>
+    </svg>
+  </div>
+  <span class="progress__label" id="progressLabel">0%</span>
+</div>
+
+<!-- ========================= NAVIGATION =========================== -->
+<button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+  <span></span><span></span><span></span>
+</button>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#hero"     data-nav>🏠<em>Home</em></a></li>
+    <li><a href="#notes"    data-nav>📌<em>Notes</em></a></li>
+    <li><a href="#letter"   data-nav>💌<em>Letter</em></a></li>
+    <li><a href="#reasons"  data-nav>🎴<em>Reasons</em></a></li>
+    <li><a href="#love"     data-nav>❤️<em>Love</em></a></li>
+    <li><a href="#finale"   data-nav>✨<em>Finale</em></a></li>
+  </ul>
+</nav>
+
+<!-- ======================= MUSIC PLAYER ========================== -->
+<div class="player" id="player">
+  <button class="player__btn" id="playBtn" aria-label="Play music">
+    <span class="player__icon" id="playIcon">▶</span>
+  </button>
+  <div class="player__body">
+    <span class="player__title" id="playerTitle">our little soundtrack</span>
+    <div class="player__bars" id="playerBars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <label class="player__vol">
+      <span aria-hidden="true">🔈</span>
+      <input type="range" id="volume" min="0" max="100" value="55" aria-label="Volume" />
+    </label>
+  </div>
+</div>
+<audio id="audio" loop preload="none"></audio>
+
+<!-- ================== FLOATING BACKGROUND SKY ==================== -->
+<div class="sky" id="sky" aria-hidden="true">
+  <div class="blob blob--1"></div>
+  <div class="blob blob--2"></div>
+  <div class="blob blob--3"></div>
+  <div class="blob blob--4"></div>
+</div>
+<div class="floaties" id="floaties" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- =========================== HERO ============================= -->
+  <section class="hero section" id="hero">
+    <div class="hero__glass glass" data-tilt>
+      <p class="hero__eyebrow">August 1st · National Girlfriend's Day</p>
+      <h1 class="hero__title" id="heroTitle">Happy Girlfriend's Day <span class="beat">❤️</span></h1>
+      <p class="hero__name" id="heroName"></p>
+      <p class="hero__sub" id="heroSub"></p>
+      <p class="typewriter"><span id="typeText"></span><span class="caret"></span></p>
+      <button class="btn btn--primary" id="startBtn" data-ripple>
+        <span id="startBtnLabel">Start the Journey</span>
+      </button>
+      <div class="hero__hint">scroll gently ↓</div>
+    </div>
+
+    <!-- decorative stickers -->
+    <span class="sticker sticker--a" data-sticker>🎀</span>
+    <span class="sticker sticker--b" data-sticker>🦋</span>
+    <span class="sticker sticker--c" data-sticker>🌸</span>
+    <span class="sticker sticker--d" data-sticker>🧸</span>
+    <span class="sticker sticker--e" data-sticker>☁️</span>
+    <span class="sticker sticker--f" data-sticker>🌙</span>
+    <span class="sticker sticker--g" data-sticker>🐰</span>
+    <span class="sticker sticker--h" data-sticker>🧁</span>
+  </section>
+
+  <!-- ====================== PERSONAL MESSAGE ====================== -->
+  <section class="section section--tight" id="intro">
+    <div class="reveal" data-reveal="up">
+      <div class="glass card-note">
+        <span class="card-note__quote">“</span>
+        <p id="personalMessage"></p>
+        <span class="card-note__sign" id="signName"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= STICKY NOTES ========================= -->
+  <section class="section" id="notes">
+    <header class="section__head reveal" data-reveal="up">
+      <p class="section__kicker">a little wall of</p>
+      <h2 class="section__title">things I want you to remember</h2>
+      <p class="section__sub">tap a note to keep it 💕</p>
+    </header>
+    <div class="notes-board" id="notesBoard"></div>
+  </section>
+
+  <!-- ======================== LOVE LETTER ========================= -->
+  <section class="section" id="letter">
+    <header class="section__head reveal" data-reveal="up">
+      <p class="section__kicker">sealed with love</p>
+      <h2 class="section__title">a letter for you</h2>
+      <p class="section__sub">click the envelope 💌</p>
+    </header>
+
+    <div class="envelope-wrap reveal" data-reveal="scale" id="envelopeWrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the love letter">
+        <div class="envelope__back"></div>
+        <div class="envelope__front"></div>
+        <div class="envelope__flap"></div>
+        <div class="envelope__seal">💗</div>
+      </div>
+
+      <!-- the letter slides out of the envelope when it opens -->
+      <div class="letter-slot" id="letterSlot">
+        <div class="letter-paper">
+          <h3 class="letter-paper__greet" id="letterGreet"></h3>
+          <div id="letterBody"></div>
+          <p class="letter-paper__sign" id="letterSign"></p>
+          <p class="letter-paper__ps" id="letterPs"></p>
+        </div>
+      </div>
+
+      <p class="envelope__hint" id="envelopeHint">tap to open</p>
+    </div>
+  </section>
+
+  <!-- ==================== REASONS I LOVE YOU ====================== -->
+  <section class="section" id="reasons">
+    <header class="section__head reveal" data-reveal="up">
+      <p class="section__kicker">exhibit A through ∞</p>
+      <h2 class="section__title">reasons I love you</h2>
+      <p class="section__sub">flip every card 🎴</p>
+    </header>
+    <div class="deck" id="deck"></div>
+    <div class="center">
+      <button class="btn btn--ghost" id="flipAll" data-ripple>Flip them all ✨</button>
+    </div>
+  </section>
+
+  <!-- =================== LOVE COUNTER + HUG ======================= -->
+  <section class="section" id="love">
+    <div class="love-grid">
+
+      <div class="glass love-card reveal" data-reveal="left">
+        <h3>Send me some love</h3>
+        <p class="love-card__sub">every tap sends a little heart into the sky</p>
+        <div class="counter" id="counter">0</div>
+        <p class="counter__label" id="counterLabel">hearts sent</p>
+        <button class="btn btn--primary" id="sendLove" data-ripple>Send Love ❤️</button>
+      </div>
+
+      <div class="glass love-card reveal" data-reveal="right">
+        <h3>Virtual hug station</h3>
+        <p class="love-card__sub">unlimited supply, no waiting in line</p>
+        <div class="hug-emoji" id="hugEmoji">🤗</div>
+        <button class="btn btn--secondary" id="hugBtn" data-ripple>Hug Me 🤗</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================== MESSAGE BUTTONS ======================= -->
+  <section class="section" id="messages">
+    <header class="section__head reveal" data-reveal="up">
+      <p class="section__kicker">tiny things, big feelings</p>
+      <h2 class="section__title">press the pretty buttons</h2>
+      <p class="section__sub">each one hides something 💭</p>
+    </header>
+    <div class="msg-buttons" id="msgButtons"></div>
+  </section>
+
+  <!-- ========================== FINALE ============================ -->
+  <section class="section finale" id="finale">
+    <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+    <div class="finale__inner reveal" data-reveal="scale">
+      <h2 class="finale__title" id="finaleTitle"></h2>
+      <p class="finale__sub" id="finaleSub"></p>
+      <p class="finale__note" id="finaleNote"></p>
+      <button class="btn btn--primary glow" id="celebrateBtn" data-ripple>Celebrate 🎆</button>
+      <p class="finale__from" id="finaleFrom"></p>
+    </div>
+    <!-- 🤫 the hidden secret button lives right here -->
+    <button class="secret" id="secretBtn" aria-label="A hidden surprise">·</button>
+  </section>
+
+  <footer class="footer">
+    <p>made with 💗, way too much css, and one very specific person in mind</p>
+  </footer>
+
+</main>
+
+<!-- ========================== POPUP MODAL ========================= -->
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="popupTitle">
+  <div class="popup__backdrop" data-close></div>
+  <div class="popup__card glass" id="popupCard">
+    <button class="popup__close" data-close aria-label="Close">✕</button>
+    <div class="popup__emoji" id="popupEmoji">💗</div>
+    <h3 class="popup__title" id="popupTitle"></h3>
+    <p class="popup__text" id="popupText"></p>
+    <button class="btn btn--soft" data-close>aww, okay 🥹</button>
+  </div>
+</div>
+
+<!-- ===================== SPEECH BUBBLE TOAST ===================== -->
+<div class="bubble" id="bubble" aria-live="polite"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
